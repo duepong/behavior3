@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTR 기능평가 체크리스트 웹앱</title>
+<style>
+:root {
+  --bg:#f4f7fb; --card:#fff; --ink:#1f2937; --muted:#64748b; --line:#dbe3ee; --brand:#14b8a6; --brand2:#0f766e;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; background:var(--bg); color:var(--ink); }
+header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); backdrop-filter: blur(8px); }
+.header-inner { max-width:1180px; margin:auto; padding:18px 20px 12px; }
+h1 { margin:0; font-size:24px; }
+.subtitle { color:var(--muted); margin:6px 0 14px; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+button, .file-label { border:1px solid var(--line); background:white; border-radius:10px; padding:9px 12px; cursor:pointer; font-weight:700; }
+button.primary { background:var(--brand); border-color:var(--brand); color:white; }
+button:hover, .file-label:hover { filter:brightness(.98); }
+.tabs { display:flex; overflow-x:auto; gap:6px; padding-bottom:4px; }
+.tab { white-space:nowrap; color:var(--muted); }
+.tab.active { background:var(--brand2); color:white; border-color:var(--brand2); }
+main { max-width:1180px; margin:22px auto; padding:0 20px 40px; }
+.page { display:none; }
+.page.active { display:block; }
+.paper { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 10px 26px rgba(15,23,42,.06); }
+.page-head { display:flex; justify-content:space-between; align-items:center; color:var(--muted); border-bottom:2px solid var(--line); padding-bottom:12px; margin-bottom:18px; }
+h2 { margin:20px 0 12px; font-size:22px; }
+h3 { font-size:17px; margin:0 0 12px; line-height:1.45; }
+p { line-height:1.65; }
+.info-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin:14px 0 18px; }
+.q { border:1px solid var(--line); background:#fbfdff; border-radius:14px; padding:16px; margin:14px 0; }
+.checks { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+label { line-height:1.35; }
+.checks label { background:white; border:1px solid var(--line); border-radius:10px; padding:10px; display:flex; align-items:center; gap:8px; }
+input[type="text"], textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; background:white; }
+textarea { min-height:70px; resize:vertical; margin-top:8px; }
+.full { display:block; margin-top:12px; font-weight:700; }
+input[type="checkbox"], input[type="radio"] { width:18px; height:18px; accent-color:var(--brand2); }
+.notice { margin-top:12px; color:var(--muted); font-size:13px; }
+@media (max-width:760px) {
+  .info-grid, .checks { grid-template-columns:1fr; }
+  .paper { padding:18px; }
+}
+@media print {
+  header { display:none; }
+  body { background:white; }
+  main { max-width:none; padding:0; margin:0; }
+  .page { display:block !important; break-after:page; }
+  .paper { border:none; box-shadow:none; border-radius:0; padding:14mm; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>PTR 기능평가 체크리스트</h1>
+    <div class="subtitle">상근 쌤의 SWPBIS</div>
+    <div class="toolbar">
+      <button class="primary" onclick="window.print()">인쇄 / PDF 저장</button>
+      <button onclick="downloadData()">작성 내용 저장(JSON)</button>
+      <label class="file-label">작성 내용 불러오기<input id="importFile" type="file" accept="application/json" hidden></label>
+      <button onclick="clearData()">입력 초기화</button>
+    </div>
+    <nav class="tabs"><button class="tab active" data-target="page1">1. 표지 / 안내</button><button class="tab" data-target="page2">2. 예방 영역 2</button><button class="tab" data-target="page3">3. 예방 영역 3</button><button class="tab" data-target="page4">4. 예방 영역 4</button><button class="tab" data-target="page5">5. 교수 영역</button><button class="tab" data-target="page6">6. 교수/강화 영역</button><button class="tab" data-target="page7">7. 강화 영역 2</button></nav>
+    <div class="notice">입력 내용은 이 브라우저에 자동 저장됩니다.</div>
+  </div>
+</header>
+<main>
+<section class="page" id="page1" data-title="표지 / 안내"><div class="paper"><div class="page-head"><span>1 / 7</span><strong>표지 / 안내</strong></div>
+<h2>기능평가 체크리스트</h2>
+<p>PTR 기능평가는 세 영역(예방·교수·강화)으로 구성되어 있습니다.</p>
+<p>각 질문의 답에 해당하는 모든 칸에 체크표시(✓)를 하거나 도전행동과 관련된 사건을 구체적으로 쓰세요.</p>
+<h2>PTR 기능평가 체크리스트: 예방 영역</h2>
+<div class="info-grid">
+<label>학생명 <input data-save="student" type="text"></label>
+<label>응답자명 <input data-save="respondent" type="text"></label>
+<label>도전행동 <input data-save="behavior" type="text"></label>
+</div>
+<section class="q">
+<h3>1a. 학교생활 중 도전행동이 가장 많이 발생하는 시간이 있습니까? 있다면, 언제입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 오전</label><label><input type="checkbox"> 급식 전</label><label><input type="checkbox"> 등교 시</label>
+<label><input type="checkbox"> 오후</label><label><input type="checkbox"> 급식시간</label><label><input type="checkbox"> 하교 시</label>
+<label><input type="checkbox"> 급식 후</label>
+</div>
+<label class="full">기타 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>1b. 학교생활 중 도전행동이 가장 적게 발생하는 시간이 있습니까? 있다면, 언제입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 오전</label><label><input type="checkbox"> 급식 전</label><label><input type="checkbox"> 등교 시</label>
+<label><input type="checkbox"> 오후</label><label><input type="checkbox"> 급식시간</label><label><input type="checkbox"> 하교 시</label>
+<label><input type="checkbox"> 급식 후</label>
+</div>
+<label class="full">기타 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>2a. 도전행동이 가장 많이 발생하는 특정 활동/일과가 있습니까? 있다면, 무엇입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 읽기/언어</label><label><input type="checkbox"> 컴퓨터</label><label><input type="checkbox"> 특별활동</label>
+<label><input type="checkbox"> 독립 과제</label><label><input type="checkbox"> 태블릿 PC</label><label><input type="checkbox"> 1:1 활동</label>
+<label><input type="checkbox"> 또래/협력 활동</label><label><input type="checkbox"> 과학</label><label><input type="checkbox"> 자유 시간</label>
+<label><input type="checkbox"> 수학</label><label><input type="checkbox"> 통학 버스</label><label><input type="checkbox"> 학습지, 자습</label>
+<label><input type="checkbox"> 대집단 활동</label><label><input type="checkbox"> 점심 시간</label>
+</div>
+</section>
+</div></section><section class="page" id="page2" data-title="예방 영역 2"><div class="paper"><div class="page-head"><span>2 / 7</span><strong>예방 영역 2</strong></div>
+<section class="q">
+<h3>2a. 이어서</h3>
+<div class="checks">
+<label><input type="checkbox"> 쓰기</label><label><input type="checkbox"> 쉬는 시간</label><label><input type="checkbox"> 토론/질의응답 시간</label>
+<label><input type="checkbox"> 소집단 활동</label><label><input type="checkbox"> 센터 활동</label><label><input type="checkbox"> 전이 시간</label>
+</div>
+<label class="full">전이 시간 구체적으로 / 기타 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>2b. 도전행동이 가장 적게 발생하는 특정 활동/일과가 있습니까? 있다면, 무엇입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 읽기/언어</label><label><input type="checkbox"> 컴퓨터</label><label><input type="checkbox"> 특별활동</label>
+<label><input type="checkbox"> 독립 과제</label><label><input type="checkbox"> 태블릿 PC</label><label><input type="checkbox"> 1:1 활동</label>
+<label><input type="checkbox"> 또래/협력 활동</label><label><input type="checkbox"> 과학</label><label><input type="checkbox"> 자유 시간</label>
+<label><input type="checkbox"> 수학</label><label><input type="checkbox"> 통학 버스</label><label><input type="checkbox"> 학습지, 자습</label>
+<label><input type="checkbox"> 대집단 활동</label><label><input type="checkbox"> 점심 시간</label><label><input type="checkbox"> 쓰기</label>
+<label><input type="checkbox"> 쉬는 시간</label><label><input type="checkbox"> 토론/질의응답 시간</label><label><input type="checkbox"> 소집단 활동</label>
+<label><input type="checkbox"> 센터 활동</label><label><input type="checkbox"> 전이 시간</label>
+</div>
+<label class="full">전이 시간 구체적으로 / 기타 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>3a. 가까이 있을 때 도전행동의 발생 가능성이 높은 특정 또래 혹은 성인이 있습니까? 있다면, 누구입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 또래(들)</label><label><input type="checkbox"> 교사(들)</label><label><input type="checkbox"> 보조원(들)</label>
+<label><input type="checkbox"> 다른 교직원</label><label><input type="checkbox"> 버스 운전기사</label><label><input type="checkbox"> 부모</label>
+<label><input type="checkbox"> 다른 가족 구성원</label>
+</div>
+<label class="full">구체적으로 / 기타 <textarea></textarea></label>
+</section>
+</div></section><section class="page" id="page3" data-title="예방 영역 3"><div class="paper"><div class="page-head"><span>3 / 7</span><strong>예방 영역 3</strong></div>
+<section class="q">
+<h3>3b. 가까이 있을 때 도전행동의 발생 가능성이 낮은 특정 또래 혹은 성인이 있습니까? 있다면, 누구입니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 또래(들)</label><label><input type="checkbox"> 교사(들)</label><label><input type="checkbox"> 보조원(들)</label>
+<label><input type="checkbox"> 다른 교직원</label><label><input type="checkbox"> 버스 운전기사</label><label><input type="checkbox"> 부모</label>
+<label><input type="checkbox"> 다른 가족 구성원</label>
+</div>
+<label class="full">구체적으로 / 기타 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>4. 도전행동의 발생 가능성을 높이는 특정 상황이 있습니까? 가장 가능성이 높은 3~5가지 상황에 표시해 주세요.</h3>
+<div class="checks">
+<label><input type="checkbox"> 과제 시작 요구</label><label><input type="checkbox"> 너무 어려운 과제</label><label><input type="checkbox"> 선호하는 물건의 제거</label>
+<label><input type="checkbox"> 잘못된 수행을 지적받을 때</label><label><input type="checkbox"> 너무 오래 걸리는 과제</label><label><input type="checkbox"> 비선호 활동의 시작</label>
+<label><input type="checkbox"> 꾸중 혹은 처벌</label><label><input type="checkbox"> 지루한 과제</label><label><input type="checkbox"> 혼자 있을 때</label>
+<label><input type="checkbox"> “안 돼”라는 말을 들었을 때</label><label><input type="checkbox"> 과제의 반복</label><label><input type="checkbox"> 구조화되지 않은 시간</label>
+<label><input type="checkbox"> 특정 또래 옆에 앉을 때</label><label><input type="checkbox"> 새로운 과제</label><label><input type="checkbox"> 휴식시간</label>
+<label><input type="checkbox"> 또래의 놀림 혹은 지적</label><label><input type="checkbox"> 전이 시간</label><label><input type="checkbox"> 교사가 다른 학생을 돌볼 때</label>
+<label><input type="checkbox"> 일정의 변화</label><label><input type="checkbox"> 선호 활동의 종료</label>
+</div>
+<label class="full">기타 <textarea></textarea></label>
+</section>
+</div></section><section class="page" id="page4" data-title="예방 영역 4"><div class="paper"><div class="page-head"><span>4 / 7</span><strong>예방 영역 4</strong></div>
+<section class="q">
+<h3>학업시간/학업수행 시 가장 자주 발생할 경우</h3>
+<p>학생은 요구된 과제를 수행할 수 있는 기술을 가지고 있습니까?</p>
+<div class="checks"><label><input type="radio" name="skill"> 예</label><label><input type="radio" name="skill"> 아니요</label></div>
+</section>
+<section class="q"><h3>5. 도전행동이 거의 발생하지 않는 특정 상황이 있습니까?</h3><textarea></textarea></section>
+<section class="q">
+<h3>6. 도전행동의 발생 가능성을 높이는 물리적 환경 조건이 있습니까?</h3>
+<p>예: 너무 춥거나 더운 환경, 너무 복잡하거나 시끄럽거나 혼란스러운 환경, 기후 조건 등</p>
+<div class="checks"><label><input type="radio" name="physical"> 예</label><label><input type="radio" name="physical"> 아니요</label></div>
+<label class="full">구체적으로 <textarea></textarea></label>
+</section>
+<section class="q">
+<h3>7. 날마다 발생하지는 않지만 발생하는 날에는 도전행동의 발생 가능성을 높이는 학교 이외의 상황이 있습니까?</h3>
+<div class="checks">
+<label><input type="checkbox"> 질병</label><label><input type="checkbox"> 배고픔</label><label><input type="checkbox"> 일정의 변화</label>
+<label><input type="checkbox"> 알레르기</label><label><input type="checkbox"> 파티나 행사</label><label><input type="checkbox"> 부모의 부재</label>
+<label><input type="checkbox"> 신체적 증상</label><label><input type="checkbox"> 식단 변화</label><label><input type="checkbox"> 가정 내 갈등</label>
+<label><input type="checkbox"> 호르몬 또는 생리 주기</label><label><input type="checkbox"> 마약/알코올 중독</label><label><input type="checkbox"> 수면 부족</label>
+<label><input type="checkbox"> 약을 복용하지 않음</label><label><input type="checkbox"> 통학 버스에서의 갈등</label><label><input type="checkbox"> 함께 살지 않는 부모와 시간을 보냄</label>
+<label><input type="checkbox"> 약이 바뀜</label><label><input type="checkbox"> 피로</label><label><input type="checkbox"> 학교 이외의 상황 없음</label>
+</div>
+<label class="full">기타 / 예방 영역 추가 의견 <textarea></textarea></label>
+</section>
+</div></section><section class="page" id="page5" data-title="교수 영역"><div class="paper"><div class="page-head"><span>5 / 7</span><strong>교수 영역</strong></div>
+<h2>PTR 기능평가 체크리스트: 교수 영역</h2>
+<div class="info-grid">
+<label>학생명 <input data-save="student" type="text"></label>
+<label>응답자명 <input data-save="respondent" type="text"></label>
+<label>도전행동 <input data-save="behavior" type="text"></label>
+</div>
+<section class="q"><h3>1. 이 도전행동이 또래의 관심을 얻기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach1"> 예</label><label><input type="radio" name="teach1"> 아니요</label></div><label class="full">특정 또래 <textarea></textarea></label></section>
+<section class="q"><h3>2. 이 도전행동이 성인의 관심을 얻기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach2"> 예</label><label><input type="radio" name="teach2"> 아니요</label></div><label class="full">특정 성인 <textarea></textarea></label></section>
+<section class="q"><h3>3. 이 도전행동이 사물이나 선호 활동을 얻기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach3"> 예</label><label><input type="radio" name="teach3"> 아니요</label></div><label class="full">특정 사물/활동 <textarea></textarea></label></section>
+<section class="q"><h3>4. 선호 활동에서 비선호 활동으로의 전이를 회피하거나 지연시키기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach4"> 예</label><label><input type="radio" name="teach4"> 아니요</label></div><label class="full">특정 전이 상황 <textarea></textarea></label></section>
+<section class="q"><h3>5. 비선호 과제나 활동을 회피하거나 지연시키기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach5"> 예</label><label><input type="radio" name="teach5"> 아니요</label></div><label class="full">비선호 과제/활동 <textarea></textarea></label></section>
+<section class="q"><h3>6. 비선호 또래 또는 성인을 회피하기 위해 나타나는 것으로 보이나요?</h3><div class="checks"><label><input type="radio" name="teach6"> 예</label><label><input type="radio" name="teach6"> 아니요</label></div><label class="full">특정 또래/성인 <textarea></textarea></label></section>
+<section class="q"><h3>7. 학업목표 달성을 위해 학생에게 가르칠 수 있는 행동은 무엇인가요? 3~5가지 행동을 선택하세요.</h3>
+<div class="checks"><label><input type="checkbox"> 학업 참여</label><label><input type="checkbox"> 과제 완수</label><label><input type="checkbox"> 생산적으로 과제하기</label></div></section>
+</div></section><section class="page" id="page6" data-title="교수/강화 영역"><div class="paper"><div class="page-head"><span>6 / 7</span><strong>교수/강화 영역</strong></div>
+<section class="q"><h3>교수 영역 7번 이어서</h3>
+<div class="checks">
+<label><input type="checkbox"> 사회적 참여</label><label><input type="checkbox"> 조직화 전략</label><label><input type="checkbox"> 효과적인 의사소통</label>
+<label><input type="checkbox"> 시간 관리</label><label><input type="checkbox"> 자기관리</label><label><input type="checkbox"> 정기적으로 등교하기</label>
+<label><input type="checkbox"> 꾸준한 학습태도</label><label><input type="checkbox"> 도움/관심 요청하기</label><label><input type="checkbox"> 휴식 요청하기</label>
+</div>
+<label class="full">교수 영역 추가 의견 <textarea></textarea></label>
+</section>
+<h2>PTR 기능평가 체크리스트: 강화 영역</h2>
+<div class="info-grid">
+<label>학생명 <input data-save="student" type="text"></label>
+<label>응답자명 <input data-save="respondent" type="text"></label>
+<label>도전행동 <input data-save="behavior" type="text"></label>
+</div>
+<section class="q"><h3>1. 학생의 도전행동에 뒤따르는 반응(후속 결과)은 무엇인가요? 직후에 보일 가능성이 높은 3~5가지 반응에 표시해 주세요.</h3>
+<div class="checks">
+<label><input type="checkbox"> 타임아웃 장소로 보내기</label><label><input type="checkbox"> 행동전문가/상담사에게 보내기</label><label><input type="checkbox"> 규칙 언급</label>
+<label><input type="checkbox"> 의자 타임아웃</label><label><input type="checkbox"> 신체적 촉진</label><label><input type="checkbox"> 고개 숙이기</label>
+<label><input type="checkbox"> 지원 제공</label><label><input type="checkbox"> 또래 반응</label><label><input type="checkbox"> 훈육실로 보내기</label>
+<label><input type="checkbox"> 구어로 재지시</label><label><input type="checkbox"> 신체적 제지</label><label><input type="checkbox"> 귀가 조치</label>
+<label><input type="checkbox"> 활동 지연</label><label><input type="checkbox"> 강화제 제거</label><label><input type="checkbox"> 진정시키기/달래기</label>
+<label><input type="checkbox"> 활동 변경</label><label><input type="checkbox"> 자연적 후속 결과</label><label><input type="checkbox"> 혼자 있게 하기</label>
+<label><input type="checkbox"> 활동 중단</label><label><input type="checkbox"> 말로 꾸중하기</label>
+</div>
+<label class="full">기타 / 구체적으로 <textarea></textarea></label>
+</section>
+</div></section><section class="page" id="page7" data-title="강화 영역 2"><div class="paper"><div class="page-head"><span>7 / 7</span><strong>강화 영역 2</strong></div>
+<section class="q"><h3>2. 학생이 교사 및 다른 교직원에게 칭찬받기를 좋아하나요? 그렇다면, 누구에게 칭찬받고 싶어하나요?</h3>
+<div class="checks"><label><input type="radio" name="reinforce2"> 예</label><label><input type="radio" name="reinforce2"> 아니요</label></div><label class="full">누구인지 <textarea></textarea></label></section>
+<section class="q"><h3>3. 학생이 적절한 행동을 할 때, 교사나 다른 교직원이 인정이나 칭찬을 하는 정도는 어떠한가요?</h3>
+<div class="checks"><label><input type="radio" name="reinforce3"> 늘 칭찬함</label><label><input type="radio" name="reinforce3"> 때때로 칭찬함</label><label><input type="radio" name="reinforce3"> 아주 가끔 칭찬함</label><label><input type="radio" name="reinforce3"> 거의 칭찬하지 않음</label></div></section>
+<section class="q"><h3>4. 학생이 도전행동을 할 때, 교사나 다른 교직원이 반응하는 정도는 어떠한가요?</h3>
+<div class="checks"><label><input type="radio" name="reinforce4"> 늘 반응함</label><label><input type="radio" name="reinforce4"> 때때로 반응함</label><label><input type="radio" name="reinforce4"> 아주 가끔 반응함</label><label><input type="radio" name="reinforce4"> 거의 반응하지 않음</label></div></section>
+<section class="q"><h3>5. 학생이 가장 좋아하는 학교 관련 사물이나 활동은 무엇인가요? 특별한 보상이 될 수 있는 사물이나 활동은 무엇인가요?</h3>
+<div class="checks">
+<label><input type="checkbox"> 성인과의 사회적 상호작용</label><label><input type="checkbox"> 음악</label><label><input type="checkbox"> 미술활동</label>
+<label><input type="checkbox"> 또래와의 사회적 상호작용</label><label><input type="checkbox"> 퍼즐</label><label><input type="checkbox"> 컴퓨터</label>
+<label><input type="checkbox"> 게임하기</label><label><input type="checkbox"> 야외활동</label><label><input type="checkbox"> 태블릿PC(전자기기)</label>
+<label><input type="checkbox"> 교사 보조하기</label><label><input type="checkbox"> 산책하기</label><label><input type="checkbox"> 비디오 게임</label>
+<label><input type="checkbox"> 줄 설 때 제일 앞에 서기</label><label><input type="checkbox"> 독서</label><label><input type="checkbox"> TV/비디오 시청</label>
+<label><input type="checkbox"> 미디어 센터 가기</label><label><input type="checkbox"> 추가 체육 시간</label><label><input type="checkbox"> 물건</label>
+<label><input type="checkbox"> 감각활동</label><label><input type="checkbox"> 추가 자유 시간</label><label><input type="checkbox"> 음식</label>
+</div>
+<label class="full">구체적으로 / 기타 / 강화 영역 추가 의견 <textarea></textarea></label>
+</section>
+</div></section>
+</main>
+<script>
+const KEY = "ptr-checklist-webapp-v1";
+const tabs = document.querySelectorAll(".tab");
+const pages = document.querySelectorAll(".page");
+tabs.forEach(btn => btn.addEventListener("click", () => {
+  tabs.forEach(b => b.classList.remove("active"));
+  pages.forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.target).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}));
+pages[0].classList.add("active");
+
+function allFields() {
+  return [...document.querySelectorAll("input, textarea")].filter(el => el.id !== "importFile");
+}
+function fieldKey(el, idx) {
+  if (el.dataset.save) return "shared:" + el.dataset.save + ":" + el.tagName;
+  return "field:" + idx;
+}
+function collect() {
+  const data = {};
+  allFields().forEach((el, idx) => {
+    const k = fieldKey(el, idx);
+    if (el.type === "checkbox" || el.type === "radio") data[k] = el.checked;
+    else data[k] = el.value;
+  });
+  return data;
+}
+function apply(data) {
+  allFields().forEach((el, idx) => {
+    const k = fieldKey(el, idx);
+    if (!(k in data)) return;
+    if (el.type === "checkbox" || el.type === "radio") el.checked = !!data[k];
+    else el.value = data[k] ?? "";
+  });
+  syncShared();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(collect())); }
+function load() {
+  try { apply(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+}
+function syncShared() {
+  const shared = {};
+  document.querySelectorAll("[data-save]").forEach(el => {
+    if (el.value && !shared[el.dataset.save]) shared[el.dataset.save] = el.value;
+  });
+  document.querySelectorAll("[data-save]").forEach(el => {
+    if (shared[el.dataset.save]) el.value = shared[el.dataset.save];
+  });
+}
+document.addEventListener("input", e => {
+  if (e.target.matches("[data-save]")) {
+    document.querySelectorAll(`[data-save="${e.target.dataset.save}"]`).forEach(el => { if (el !== e.target) el.value = e.target.value; });
+  }
+  save();
+});
+document.addEventListener("change", save);
+function downloadData() {
+  const blob = new Blob([JSON.stringify(collect(), null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "PTR_기능평가_체크리스트_작성내용.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try { apply(JSON.parse(reader.result)); save(); alert("불러왔습니다."); }
+    catch(err) { alert("JSON 파일을 읽을 수 없습니다."); }
+  };
+  reader.readAsText(file);
+});
+function clearData() {
+  if (!confirm("모든 입력 내용을 지울까요?")) return;
+  localStorage.removeItem(KEY);
+  allFields().forEach(el => {
+    if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+    else el.value = "";
+  });
+}
+load();
+</script>
+</body>
+</html>
